@@ -3,6 +3,25 @@ Stuff to clone onto Amazon AWS SageMaker instances for different models. Differe
 
 <br/>
 
+<hr/>
+
+# RMMFB Component Links
+
+- [manuscript-waste-reuse-finder](https://github.com/bballdave025/manuscript-waste-reuse-finder) — the 2024 conference presentation and initial experiment.
+- [Family History Technology Workshop](https://fhtw.byu.edu/) — conference context.
+- [Academia.edu paper](https://www.academia.edu/120229768/Manuscript_Fragments_Reused_in_Bindings_as_Untapped_Genealogical_Sources_Opportunities_for_Family_History_and_Manuscript_Studies_to_Easily_Provide_Information_for_One_Another_All_with_the_Help_of_Machine_Learning) — the paper with coauthor Keith Prisbrey based on the early work.
+- [congenial-chainsaw-rmfb-html](https://github.com/bballdave025/congenial-chainsaw-rmfb-html) — the finer-grained reuse ontology.
+- [dwb-ip-notes](https://github.com/bballdave025/dwb-ip-notes) — project and IP vision notes.
+- [fhtw-paper-code-prep](https://github.com/bballdave025/fhtw-paper-code-prep) — paper and code preparation; check the repository before dating the project history to 2016.
+- [rib-wrist-in-bin-din](https://github.com/bballdave025/rib-wrist-in-bin-din/tree/main) — broader project vision and model planning.
+  - [Baseline-planning notebook](https://github.com/bballdave025/rib-wrist-in-bin-din/blob/main/Paper_Code_Prep_01.ipynb)
+  - [Technical-paper draft](https://docs.google.com/document/d/1JAIL4PFmIm3_gScfscTj88yXKjorG7NIcXnTlT2IcSI/edit?usp=sharing)
+- [rmmfb-private](https://github.com/bballdave025/rmmfb-private) — private owner/developer workspace for rights, split, and experiment records.
+
+<hr/>
+
+<br/>
+
 You might want to go down to the discussion of models, Jupyter Notebooks, drafts of papers to publish, etc. For now, though, you'd need to wait for me to write that part. A Good place to look until I get that done is my repo for [rib-wrist-in-bin-din](https://github.com/bballdave025/rib-wrist-in-bin-din/tree/main), one of the funding-attracting type names I've come up with, standing for <strong>R</strong>eused <strong>I</strong>nformation <strong>B</strong>earing <strong>Wri</strong>ting <strong>S</strong>urface <strong>T</strong>races <strong>in</strong> <strong>Bin</strong>-<strong>Din</strong>-gs. Especially interesting (though <em>very</em> drafty) are a Google Drive hosted [draft of the more-technical paper](https://docs.google.com/document/d/1JAIL4PFmIm3_gScfscTj88yXKjorG7NIcXnTlT2IcSI/edit?usp=sharing)&mdash;for now a chain-of-consciousness discussion that incorporates my literature search, the types of models I plan to use or have already scaffolded, and some goals on classification metrics. Something that goes even more into the "why" of the project, discussing how many documents I want to search through to find these ~~<strong>R</strong>Reused <strong>M</strong>Manuscript <strong>F</strong>ragments in <strong>B</strong>indings (RMFBs)~~ **R**eused **M**anuscript and **M**achine-created **F**ragments in **B**indings (RMMFB, pronounced "R double-M F B") and giving visualizations and references for some of the Deep Learning architectures I want to use, is a [Jupyter notebook with some of my vision and the plans for my baseline](https://github.com/bballdave025/rib-wrist-in-bin-din/blob/main/Paper_Code_Prep_01.ipynb) (a Vanilla CNN for identification on the CIFAR-10 dataset). Also important are the initial experiment, conducted and written up for a conference that allowed me to pull this pet project up from the back burner, and the ontology for the finer-grained classification inspired by the findings (Keith called them "dirty batches" that "fouled things up") of that experiment. You can check out [the (repo for the) initial presentation](https://github.com/bballdave025/manuscript-waste-reuse-finder) at the 2024 [Family History Technology Conference](https://fhtw.byu.edu/) (which presentation's experiment was further published on [Academia.edu](https://www.academia.edu/120229768/Manuscript_Fragments_Reused_in_Bindings_as_Untapped_Genealogical_Sources_Opportunities_for_Family_History_and_Manuscript_Studies_to_Easily_Provide_Information_for_One_Another_All_with_the_Help_of_Machine_Learning) by coauthor Keith PRISBREY.)
 
 For now, I'm putting in `README`s for the models to be used, analyzed, and perhaps voted on by a much later ensemble model. They're somewhat in the order of complexity, but don't quote me on that.
