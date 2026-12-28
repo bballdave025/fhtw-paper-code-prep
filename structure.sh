@@ -16,6 +16,7 @@ Options:
   --with-notebook-stubs       initialize new notebooks with valid JSON
   --include-portable-profiles copy portable Bash/PowerShell profiles into each
                               experiment directory (default: off)
+  --use-launcher [default|cifar|heatmap] copy lab launchers (default: off)
   --no-python-helpers         omit py_touch.py and normalize_eol.py
                               (default: include both)
   --check                    check an existing scaffold
@@ -482,10 +483,13 @@ check_scaffold() {
 MODE="create"
 POSITIONAL=()
 INCLUDE_PORTABLE_PROFILES=0
+LAUNCHER=""
 INCLUDE_PYTHON_HELPERS=1
 WITH_NB_STUBS="${WITH_NB_STUBS:-0}"
 
-for argument in "$@"; do
+while (( $# )); do
+  argument=$1
+  shift
   case "$argument" in
     --help)
       usage
@@ -493,6 +497,13 @@ for argument in "$@"; do
       ;;
     --check)
       MODE="check"
+      ;;
+    --use-launcher)
+      LAUNCHER=default
+      if (( $# )) && [[ $1 != -* ]]; then
+        LAUNCHER=$1
+        shift
+      fi ##endof: launcher value
       ;;
     --include-portable-profiles)
       INCLUDE_PORTABLE_PROFILES=1
@@ -509,6 +520,16 @@ for argument in "$@"; do
   esac
  done ##endof:  for argument in command line
 
+LAUNCHER_FILES=()
+case "$LAUNCHER" in
+  "") ;;
+  default) LAUNCHER_FILES=(start_lab.sh start_lab.ps1) ;;
+  cifar|heatmap)
+    LAUNCHER_FILES=(start_lab.sh start_lab.ps1 "start_${LAUNCHER}_lab.sh" "start_${LAUNCHER}_lab.ps1")
+    ;;
+  *) printf 'Unknown launcher: %s\n' "$LAUNCHER" >&2; exit 2 ;;
+esac ##endof: launcher selection
+
 if [ "$MODE" = "check" ]; then
   if [ "${#POSITIONAL[@]}" -ne 2 ]; then
     usage >&2
@@ -520,6 +541,12 @@ if [ "$MODE" = "check" ]; then
       "${POSITIONAL[1]}" \
       "$INCLUDE_PORTABLE_PROFILES" \
       "$INCLUDE_PYTHON_HELPERS"; then
+    for launcher_file in "${LAUNCHER_FILES[@]}"; do
+      if [ ! -f "${POSITIONAL[0]%/}/${POSITIONAL[1]}/bin/$launcher_file" ]; then
+        printf 'MISSING: %s\n' "$launcher_file" >&2
+        exit 1
+      fi ##endof: missing launcher
+    done ##endof: launcher files
     exit 0
   else
     exit 1
@@ -534,6 +561,13 @@ fi ##endof:  if create arguments are missing
 ROOT_DIR="${POSITIONAL[0]}"
 TAGS=("${POSITIONAL[@]:1}")
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+for launcher_file in "${LAUNCHER_FILES[@]}"; do
+  if [ ! -f "$SCRIPT_DIR/bin/$launcher_file" ]; then
+    printf 'Missing launcher source: %s\n' "$launcher_file" >&2
+    exit 1
+  fi ##endof: missing launcher source
+done ##endof: launcher sources
 
 if [ "$INCLUDE_PORTABLE_PROFILES" -eq 1 ]; then
   for profile_name in \
@@ -582,6 +616,13 @@ for tag in "${TAGS[@]}"; do
   for d in "${DIRS[@]}"; do
     mkd "$TAG_DIR/$d"
   done ##endof:  for required directory
+
+  for launcher_file in "${LAUNCHER_FILES[@]}"; do
+    mkd "$TAG_DIR/bin"
+    if [ ! -e "$TAG_DIR/bin/$launcher_file" ]; then
+      cp -p -- "$SCRIPT_DIR/bin/$launcher_file" "$TAG_DIR/bin/$launcher_file"
+    fi ##endof: launcher not yet copied
+  done ##endof: launcher files
 
   touch_safe "$TAG_DIR/README_${TAG_NAME}.md"
   touch_safe "$TAG_DIR/__init__.py"

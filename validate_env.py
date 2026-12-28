@@ -14,20 +14,25 @@ from pathlib import Path
 
 
 DISTRIBUTIONS = (
-  "numpy",
-  "pandas",
-  "scikit-learn",
-  "torch",
-  "torchvision",
-  "torchaudio",
-  "tensorflow",
-  "Pillow",
-  "opencv-python",
-  "matplotlib",
-  "tensorboard",
-  "jupyterlab",
+  "humanfriendly",
   "ipykernel",
+  "jsonschema",
+  "jupyterlab",
+  "matplotlib",
+  "netron",
+  "numexpr",
+  "numpy",
+  "opencv-python",
+  "pandas",
+  "Pillow",
+  "scikit-learn",
+  "tensorboard",
+  "tensorflow",
+  "torch",
+  "torchaudio",
+  "torchvision",
   "tqdm",
+  "visualkeras",
 )
 
 

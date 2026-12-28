@@ -14,6 +14,9 @@ param(
 
   [switch]$NoPythonHelpers,
 
+  [ValidateSet('default', 'cifar', 'heatmap')]
+  [string]$UseLauncher,
+
   [Alias('h')]
   [switch]$Help
 )
@@ -57,6 +60,7 @@ Options:
   -WithNotebookStubs       initialize new notebooks with valid JSON
   -IncludePortableProfiles copy portable profiles into each experiment
                             directory (default: off)
+  -UseLauncher default|cifar|heatmap copy lab launchers
   -NoPythonHelpers         omit py_touch.py and normalize_eol.py
                             (default: include both)
   -Check                   check an existing scaffold
@@ -485,6 +489,13 @@ if ($hasInvalidArguments) {
 } ##endof:  if create arguments are missing
 
 $RootPath = [System.IO.Path]::GetFullPath($RootDir)
+$LauncherFiles = @()
+if ($PSBoundParameters.ContainsKey('UseLauncher')) {
+  $LauncherFiles = @('start_lab.sh', 'start_lab.ps1')
+  if ($UseLauncher -ne 'default') {
+    $LauncherFiles += "start_${UseLauncher}_lab.sh", "start_${UseLauncher}_lab.ps1"
+  } ##endof: named launcher
+} ##endof: launcher selection
 
 if ($Check) {
   if ($Tags.Count -ne 1) {
@@ -521,6 +532,10 @@ if ($Check) {
     $required += Join-Path $tagDir "notebooks\${stem}_${tagName}.ipynb"
   } ##endof:  for notebook stem
 
+  foreach ($launcherFile in $LauncherFiles) {
+    $required += Join-Path $tagDir "bin\$launcherFile"
+  } ##endof: launcher files
+
   $missing = @($required | Where-Object { -not (Test-Path -LiteralPath $_) })
   if ($missing.Count -gt 0) {
     $missing | ForEach-Object { Write-Output "MISSING: $_" }
@@ -530,6 +545,13 @@ if ($Check) {
   Write-Output "OK: scaffold complete at $tagDir"
   exit 0
 } ##endof:  if check mode is selected
+
+foreach ($launcherFile in $LauncherFiles) {
+  $source = Join-Path $PSScriptRoot "bin\$launcherFile"
+  if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+    throw "Missing launcher source: $source"
+  } ##endof: missing launcher source
+} ##endof: launcher sources
 
 Ensure-Directory -Path $RootPath
 
@@ -550,6 +572,14 @@ foreach ($tag in $Tags) {
   foreach ($relativeDir in $RequiredDirs) {
     Ensure-Directory -Path (Join-Path $tagDir $relativeDir)
   } ##endof:  for required directory
+
+  foreach ($launcherFile in $LauncherFiles) {
+    $destination = Join-Path $tagDir "bin\$launcherFile"
+    if (-not (Test-Path -LiteralPath $destination)) {
+      Ensure-Directory -Path (Split-Path -Parent $destination)
+      Copy-Item -LiteralPath (Join-Path $PSScriptRoot "bin\$launcherFile") -Destination $destination
+    } ##endof: launcher not yet copied
+  } ##endof: launcher files
 
   Touch-FileIfMissing -Path (Join-Path $tagDir "README_$tagName.md")
   Touch-FileIfMissing -Path (Join-Path $tagDir '__init__.py')

@@ -1,0 +1,5 @@
+# Optional historical TensorFlow notebook support.
+# Install after the shared requirements.txt in a Python 3.10 environment.
+tensorboard==2.14.1
+tensorflow==2.14.0
+visualkeras==0.1.4
