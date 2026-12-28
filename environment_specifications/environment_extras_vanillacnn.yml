@@ -1,0 +1,8 @@
+# Add historical TensorFlow notebook support to the shared base environment.
+# Apply to an existing environment with conda env update --name ENV --file FILE.
+dependencies:
+  - pip
+  - pip:
+      - tensorboard==2.14.1
+      - tensorflow==2.14.0
+      - visualkeras==0.1.4

@@ -1,0 +1,19 @@
+# Standalone legacy TensorFlow CIFAR-10 notebook environment (Python 3.10).
+# Keep aligned with the pip section in environment_cifar10.yml.
+humanfriendly==10.0
+ipykernel==6.30.1
+jupyterlab==4.4.6
+jsonschema==4.25.1
+matplotlib==3.10.6
+netron==8.5.3
+numexpr==2.10.2
+numpy==1.25.2
+opencv-python==4.11.0.86
+pandas==2.3.2
+Pillow==11.3.0
+beautifulsoup4==4.15.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+tensorboard==2.14.1
+tensorflow==2.14.0
+visualkeras==0.1.4

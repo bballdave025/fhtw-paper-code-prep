@@ -1,0 +1,6 @@
+# Apply to an existing Python 3.10 base environment.
+dependencies:
+  - pip
+  - pip:
+      - torch==2.3.1
+      - torchvision==0.18.1

@@ -198,7 +198,21 @@ These may contain useful implementation patterns, examples, and experiment histo
 
 The mature `p_03_e2e` work is particularly valuable as a source for proven patterns such as experiment-root handling and result logging. Those patterns may be copied or adapted later without promoting the whole experiment directory.
 
-## Cross-platform access and democratization — intentionally deferred, not abandoned
+## Cross-platform access and democratization - original MVP deferral and current status
+
+### Status update - 2026-12-09
+
+The original Linux/Bash-first decision kept the first publication experiment moving. The current reverse-ablation work has revised the minimum scaffold: Windows/Cygwin and PowerShell are active contributor environments, so basic portability is now part of the starter path.
+
+The local `main` worktree now has these changes in progress:
+
+- Bash and PowerShell scaffold scripts both emit `py_touch.py` and `normalize_eol.py` inside each experiment and require them in check mode.
+- The portable Bash and PowerShell profiles remain optional conveniences. Scaffolding does not install them or alter user startup files.
+- A local-only `validate_env.py` reports installed distribution metadata without importing third-party packages or contacting cloud metadata services.
+- Minimal Conda and pip/venv setup manifests remain to be selected after the experiment's direct dependencies are known. Exact resolved environment captures belong with run records.
+
+The historical rationale below records the original decision; it is useful context but no longer defines the full cross-platform scope.
+
 
 The MVP uses Bash/Linux because the publication experiments are expected to run through AWS/SageMaker/EC2. This is a scope decision, not a decision that cross-platform support is unimportant.
 
