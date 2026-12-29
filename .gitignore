@@ -10,6 +10,10 @@
 #@package    None for now.
 
 
+# Local system captures and private project prompts
+/logs/
+/docs/dev_notes/RMMFB_kamMA_starters.html
+
 # Specific directories
 #**/__pycache__/
 #__pycache__/
