@@ -1,4 +1,13 @@
 # Context Documents
+## Latest continuation - December 29, 2026
+
+- [Heatmaps locally and on SageMaker: LN](LN_rmmfb_2026-12-29_ctx01_-_heatmaps-local-and-sagemaker.md)
+- [Pre-Context-Document Prompt](PCDP_rmmfb_2026-12-29_-_heatmaps-local-and-sagemaker.md)
+- [PR 004 plan](../dev_notes/PR_004_plan_heatmaps_locally_and_sagemaker.md)
+- [Experiment launcher guide](../dev_notes/NOTE_experiment_launcher_2026-12-29.md)
+
+Ruthlessly MVP RMMFB. The local and cloud pilots and transfer-learning runs are planned. Consult the LN for the current boundaries and sprint sequence.
+
 
 This directory contains **continuation-ready context documents** (Lab
 Notebook / LN files) for the **RMMFB / Reused Manuscript Fragments in

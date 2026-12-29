@@ -44,3 +44,5 @@ conda activate fhtw-paper-code-prep-test
 ```
 
 A batch file cannot activate Conda in its parent PowerShell session. The process-scoped execution policy applies only to that PowerShell process. Use your installation's actual Conda path.
+
+For the complete scaffold, launcher options and troubleshooting workflow, see the [experiment launcher guide](../docs/dev_notes/NOTE_experiment_launcher_2026-12-29.md).
